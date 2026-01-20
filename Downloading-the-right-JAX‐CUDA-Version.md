@@ -19,7 +19,7 @@ The cleanest way to deal with such problems is to start by creating a virtual en
 
 By running `$ module avail` on the terminal, one can obtain a list of all the preinstalled modules on the HPC cluster. 
 
-<img width="1776" height="60" alt="image" src="https://github.com/user-attachments/assets/9aba87c2-53d1-4663-b051-499d766073cd" />
+<img width="627" height="185" alt="image" src="https://github.com/user-attachments/assets/558f24ca-9141-4a41-bb2c-565a56153815" />
 
 Here we see that anaconda is already installed on the cluster and can be used via `$ module load anaconda/2024-10`. Yet we also observe that there is a preinstalled CUDA package on the cluster. In our work flow, we will explicitly avoid using the preinstalled CUDA package, since it might contain subpackages that might clash with e.g. our local **jaxlib** sub package that we will install ourselves.
 
