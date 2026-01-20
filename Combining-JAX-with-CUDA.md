@@ -19,3 +19,5 @@ The cleanest way to deal with such problems is to start by creating a virtual en
 
 There we specify the right jax-cuda version and the corresponding url for pip to download from. It is important that the url contains `https://storage.googleapis.com/jax-releases/jax_cuda_releases.html` and not `https://storage.googleapis.com/jax-releases/jax_releases.html` Because then pip might not be able to download some necessary jaxlib files that precisely connect JAX to the right CUDA version. 
 
+Simply run `$ conda env create -f jax_gpu_env.yml ` on the terminal. This will automatically configure an environment with the right jax, jaxlib and CUDA packages. 
+
