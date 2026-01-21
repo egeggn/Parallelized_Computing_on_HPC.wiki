@@ -7,6 +7,3 @@ The main goal of this wiki is to demonstrate how one can establish a solid workf
 There can be many obstacles on the way that we will try to avoid in this tutorial. 
 
 
-## New Title
-
-Lorem Ipsum
