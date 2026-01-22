@@ -46,7 +46,7 @@ In the yaml file we further specify the right jax-cuda version and the correspon
 
 Then simply run `$ conda env create -f jax_gpu_env.yml ` on the terminal. This will automatically create and configure an environment with the right jax and **jaxlib** packages. When installed correctly, **jaxlib** will contain the right libraries which enable the right communication between JAX and CUDA.  
 
-## Checking the compatibilities
+## Checking the jax-cuda compatibilities
 
 Now you can activate your conda environment 
 
@@ -59,4 +59,9 @@ and check whether jax is installed according to the right version.
  $ jax.version()
 `
 
+## Extra safety with additions to your batch script
 
+
+## Running a test program on the CUDA device
+
+In order to make sure that your jax libraries not only can detect available CUDA devices but also can allocate the necessary memory and also run computationally intensive calculations on the GPU, let us run a test program on the GPU node. In [jax_cuda_minimal_test.py](https://github.com/egeggn/Parallelized_Computing_on_HPC/blob/main/jax_cuda_minimal_test.py) we detect the available CUDA devices, and define large random matrices and compute the matrix product on a GPU and on a CPU and compare the runtime. If this code can run on the cluster, this means we have done everything correctly and you are ready to go. Have fun.
