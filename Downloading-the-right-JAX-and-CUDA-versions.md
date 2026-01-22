@@ -1,10 +1,23 @@
-JAX is a XLA-accelarated python package, optimised for GPU usage. 
+JAX is a XLA-accelarated python package, optimised for single or multiple GPU usage. 
+
+## "What could possibly go wrong?"
+
+Importing the latest JAX version using e.g. pip might end up in a version clash disaster. The reason for this is that many sub-packages on jaxlib and the CUDA end are very sensitive when it comes to version compatibilities. First and foremost, one has to install the jax version depending on the CUDA version of the Nvidia hardware installed on the cluster. Only then, the right jaxlib packages will be installed that assure the right communication between jax and the CUDA device. Otherwise usually jax cannot "see" any CUDA-devices or GPUs in that case with a typical error like `jax._src.xla_bridge:791: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.` or `CUDA Error: No CUDA-capable device is detected in line 77.
+Error: A GPU was not found.` 
+
+One should avoid having other jax versions installed on ones local library or at least limit the access to these versions while sending a job to a cluster node.
+
+Another possible pitfall is on the CUDA backend. Having some pre-installed CUDA software on the cluster does not necessarily mean that the devices will work with that. Potentially some sub-packages of nvidia/cuda like `cudnn`, `cusparse` or `ptxas` might be missing in the cluster's CUDA package. In these cases one will receive errors like `RuntimeError: Unable to load cuSPARSE. Is it installed?` or I the case of `ptxas` jax might detect a CUDA device yet be unable to allocate any memory for the task: `The NVIDIA driver's CUDA version is 12.4 which is older than the ptxas CUDA version (12.9.86). Because the driver is older than the ptxas version, XLA is disabling parallel compilation, which may slow down compilation. You should update your NVIDIA driver or use the NVIDIA-provided CUDA forward compatibility packages. W external/tsl/tsl/framework/bfc_allocator.cc:291] Allocator (GPU_0_bfc) ran out of memory trying to allocate 17.37MiB with freed_by_count=0. The caller indicates that this is not a failure, but this may mean that there could be performance gains if more memory were available. jax.errors.SimplifiedTraceback: For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.` 
+
+So in short: A disaster!
+
+In the following tutorial I present a systematic way of detecting the compatible CUDA and jax-cuda versions and installing everything while avoiding version clashes. 
 
 ## Finding the Hardware CUDA version
 
 Start an interactive session within a GPU node,
 
-`$ salloc --partition=gpu --gres=gpu:1 `
+`$ salloc --partition=gpu --gres=gpu:1`
 
 and check the CUDA version necessities of the hardware (of the installed Nvidia graphic cards)
 
