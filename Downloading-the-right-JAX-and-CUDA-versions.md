@@ -13,7 +13,7 @@ So in short: A disaster!
 
 In the following tutorial I present a systematic way of detecting the compatible CUDA and jax-cuda versions and installing everything while avoiding version clashes. 
 
-## Finding the Hardware CUDA version
+## Finding the right hardware CUDA version
 
 Start an interactive session within a GPU node,
 
@@ -59,7 +59,7 @@ and check whether jax is installed according to the right version.
  $ jax.version()
 `
 
-## Extra safety with additions to your batch script
+## Additional safety within your batch script
 
 
 ## Running a test program on the CUDA device
